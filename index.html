@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <!-- Updated viewport meta tag for responsiveness and to prevent zooming -->
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>Residra</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+ 
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom scrollbar hidden for thumbnails container in list.html part */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Styles for print-friendly view */
+    @media print {
+      body > *:not(#print-content) {
+        display: none !important;
+      }
+      #print-content {
+        display: block !important;
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+        font-family: 'Inter', sans-serif;
+        color: black;
+      }
+      #print-content img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin-bottom: 20px;
+      }
+      #print-content h1, #print-content h2 {
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      #print-content p, #print-content ul, #print-content div {
+        margin-bottom: 10px;
+      }
+      #print-content .section-title {
+        font-weight: 600;
+        margin-top: 20px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 5px;
+      }
+      #print-content .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 10px;
+      }
+      #print-content .grid-item {
+        border: 1px solid #eee;
+        padding: 10px;
+        text-align: center;
+      }
+      #print-content .grid-item span {
+        display: block;
+      }
+      #print-content .amenities-list, #print-content .landmarks-list {
+        list-style: none;
+        padding: 0;
+      }
+      #print-content .amenities-list li, #print-content .landmarks-list li {
+        margin-bottom: 5px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-black font-sans flex flex-col min-h-screen">
+<!-- Header with Logo (Visible on All Pages) -->
+  <header class="border-b border-gray-200 bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="text-2xl text-gray-900">
+          <img src="Residra_logo.png" alt="Residra Logo" class="h-10 w-auto"/>
+        </div>
+        <div>
+          <h1 class="font-semibold text-xl leading-6 text-gray-900">
+            Residra
+          </h1>
+          <p class="text-gray-500 text-sm leading-5">
+            Find Your Dream Home in Surat, Gujarat
+          </p>
+        </div>
+      </div>
+      <!-- Optional: Add navigation or search icon for mobile -->
+      <button class="md:hidden text-gray-600 hover:text-gray-900" aria-label="Menu">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+  </header>
+  <!-- Page 1: Landing Page -->
+  <div id="landingPage" class="relative w-full flex-grow">
+    <img alt="Modern luxury house with large glass windows and a swimming pool in front under a blue sky with some clouds" class="w-full h-[600px] object-cover brightness-75" height="600" src="https://storage.googleapis.com/a1aa/image/1296fb6b-0c6f-4e7c-9ce9-b65d85dc9bf0.jpg" width="1920"/>
+    <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-4">
+      <h1 class="text-white text-4xl sm:text-5xl md:text-6xl font-normal leading-tight max-w-4xl">
+        Find Your Dream Home in Surat, Gujarat
+      </h1>
+      <p class="text-white text-base sm:text-lg md:text-xl max-w-3xl mt-4 font-normal">
+        Discover the perfect property that matches your lifestyle and budget in Surat.
+      </p>
+      <button id="startSearchBtn" class="mt-8 bg-[#030319] hover:bg-[#050521] text-white font-semibold text-base sm:text-lg py-3 px-6 rounded">
+        Start Your Search
+      </button>
+    </div>
+  </div>
+
+  <!-- Page 2: Property Listing/Search Page -->
+  <div id="listingPage" class="max-w-7xl mx-auto px-6 py-10 hidden flex-grow">
+    <h1 class="text-2xl font-semibold mb-2">Find Your Perfect Home in Surat, Gujarat</h1>
+    <p class="text-gray-600 mb-8 max-w-xl">
+      Discover amazing properties across Surat that match your lifestyle and budget.
+    </p>
+
+    <!-- Filters and Search -->
+    <form aria-label="Property search filters" class="bg-white border border-gray-200 rounded-xl p-6 mb-10 flex flex-wrap gap-6 items-end">
+      <!-- Keyword Search -->
+      <div class="flex flex-col w-full sm:w-auto flex-grow">
+        <label class="text-sm font-semibold mb-1" for="keyword-search">Keyword Search</label>
+        <input type="text" id="keyword-search" name="keyword-search" placeholder="e.g., Adajan, Balcony, Garden"
+          class="rounded-lg bg-gray-100 text-gray-700 px-4 py-2 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+      </div>
+
+      <!-- Min Price -->
+      <div class="flex flex-col w-40 min-w-[160px]">
+        <label class="text-sm font-semibold mb-1" for="min-price">Min Price (₹)</label>
+        <input type="text" id="min-price" name="min-price" placeholder="₹ Min"
+          class="rounded-lg bg-gray-100 text-gray-400 px-4 py-2 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+      </div>
+
+      <!-- Max Price -->
+      <div class="flex flex-col w-40 min-w-[160px]">
+        <label class="text-sm font-semibold mb-1" for="max-price">Max Price (₹)</label>
+        <input type="text" id="max-price" name="max-price" placeholder="₹ Max"
+          class="rounded-lg bg-gray-100 text-gray-400 px-4 py-2 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+      </div>
+
+      <!-- Min Sqft -->
+      <div class="flex flex-col w-40 min-w-[160px]">
+        <label class="text-sm font-semibold mb-1" for="min-sqft">Min Sqft</label>
+        <input type="text" id="min-sqft" name="min-sqft" placeholder="Min Sqft"
+          class="rounded-lg bg-gray-100 text-gray-400 px-4 py-2 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+      </div>
+
+      <!-- Max Sqft -->
+      <div class="flex flex-col w-40 min-w-[160px]">
+        <label class="text-sm font-semibold mb-1" for="max-sqft">Max Sqft</label>
+        <input type="text" id="max-sqft" name="max-sqft" placeholder="Max Sqft"
+          class="rounded-lg bg-gray-100 text-gray-400 px-4 py-2 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+      </div>
+
+      <!-- Bedrooms -->
+      <div class="flex flex-col w-40 min-w-[160px]">
+        <label class="text-sm font-semibold mb-1" for="bedrooms">Bedrooms</label>
+        <select id="bedrooms" name="bedrooms"
+          class="rounded-lg bg-gray-100 text-gray-700 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="Any">Any</option>
+          <option value="1 BHK">1 BHK</option>
+          <option value="2 BHK">2 BHK</option>
+          <option value="3 BHK">3 BHK</option>
+          <option value="4+ BHK">4+ BHK</option>
+        </select>
+      </div>
+
+      <!-- Type -->
+      <div class="flex flex-col w-40 min-w-[160px]">
+        <label class="text-sm font-semibold mb-1" for="type">Type</label>
+        <select id="type" name="type"
+          class="rounded-lg bg-gray-100 text-gray-700 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="All Types">All Types</option>
+          <option value="Apartment">Apartment</option>
+          <option value="Villa">Villa</option>
+          <option value="House">House</option>
+          <option value="Penthouse">Penthouse</option>
+          <option value="Condo">Condo</option>
+        </select>
+      </div>
+
+      <!-- Status -->
+      <div class="flex flex-col w-40 min-w-[160px]">
+        <label class="text-sm font-semibold mb-1" for="status">Status</label>
+        <select id="status" name="status"
+          class="rounded-lg bg-gray-100 text-gray-700 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="All">All</option>
+          <option value="For Sale">For Sale</option>
+          <option value="For Rent">For Rent</option>
+        </select>
+      </div>
+
+      <!-- Furnishing Status -->
+      <div class="flex flex-col w-40 min-w-[160px]">
+        <label class="text-sm font-semibold mb-1" for="furnishing">Furnishing</label>
+        <select id="furnishing" name="furnishing"
+          class="rounded-lg bg-gray-100 text-gray-700 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="All">All</option>
+          <option value="Furnished">Furnished</option>
+          <option value="Semi-Furnished">Semi-Furnished</option>
+          <option value="Unfurnished">Unfurnished</option>
+        </select>
+      </div>
+
+      <!-- NEW: Date Posted/Updated Filter -->
+      <div class="flex flex-col w-40 min-w-[160px]">
+        <label class="text-sm font-semibold mb-1" for="posted-date">Posted</label>
+        <select id="posted-date" name="posted-date"
+          class="rounded-lg bg-gray-100 text-gray-700 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="All">Anytime</option>
+          <option value="24h">Last 24 hours</option>
+          <option value="7d">Last 7 days</option>
+          <option value="30d">Last 30 days</option>
+        </select>
+      </div>
+
+      <!-- Sort Options -->
+      <div class="flex flex-col w-40 min-w-[160px]">
+        <label class="text-sm font-semibold mb-1" for="sort-by">Sort By</label>
+        <select id="sort-by" name="sort-by"
+          class="rounded-lg bg-gray-100 text-gray-700 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="default">Default</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="beds-desc">Bedrooms: High to Low</option>
+          <option value="sqft-desc">Area: High to Low</option>
+          <option value="newest">Newest Listings</option>
+        </select>
+      </div>
+
+      <div class="ml-auto">
+        <button type="reset"
+          class="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm font-semibold hover:bg-gray-50">
+          Reset Filters
+        </button>
+      </div>
+    </form>
+
+    <!-- Properties -->
+    <p class="text-gray-600 mb-6">6 properties found</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="propertyList">
+      <!-- Properties will be dynamically rendered here by JavaScript -->
+    </div>
+  </div>
+
+  <!-- Page 3: Property Detail Page -->
+  <div id="detailPage" class="max-w-7xl mx-auto p-6 hidden flex-grow">
+    <button id="backToListingsBtn" class="inline-flex items-center gap-2 border border-gray-300 rounded-md px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-50" type="button">
+      <i class="fas fa-arrow-left"></i>
+      Back to Listings
+    </button>
+    <div id="propertyDetailContent" class="mt-8 flex flex-col md:flex-row md:items-start md:gap-12" style="min-height: 480px">
+      <!-- Property details will be dynamically loaded here -->
+    </div>
+  </div>
+
+  <!-- Page 4: Contact Agent Page -->
+  <div id="contactPage" class="max-w-xl mx-auto p-6 hidden flex-grow">
+    <button id="backToDetailBtn" class="inline-flex items-center gap-2 border border-gray-300 rounded-md px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-50 mb-6" type="button">
+      <i class="fas fa-arrow-left"></i>
+      Back to Property Details
+    </button>
+    <h2 class="text-2xl font-semibold mb-4">Contact Agent for <span id="contactPropertyTitle" class="text-blue-600"></span></h2>
+    <p class="text-gray-600 mb-6">Please fill out the form below and an agent will get back to you shortly.</p>
+
+    <form class="space-y-4">
+      <div>
+        <label for="contactName" class="block text-sm font-medium text-gray-700">Your Name</label>
+        <input type="text" id="contactName" name="contactName" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2" placeholder="John Doe">
+      </div>
+      <div>
+        <label for="contactEmail" class="block text-sm font-medium text-gray-700">Your Email</label>
+        <input type="email" id="contactEmail" name="contactEmail" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2" placeholder="john.doe@example.com">
+      </div>
+      <div>
+        <label for="contactPhone" class="block text-sm font-medium text-gray-700">Your Phone (Optional)</label>
+        <input type="tel" id="contactPhone" name="contactPhone" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2" placeholder="+91 98765 43210">
+      </div>
+      <div>
+        <label for="contactMessage" class="block text-sm font-medium text-gray-700">Message</label>
+        <textarea id="contactMessage" name="contactMessage" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2" placeholder="I am interested in this property..."></textarea>
+      </div>
+      <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+        Send Message
+      </button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-6 text-center text-sm">
+      <p>&copy; 2024 Find Your Dream Home. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Get references to the main page containers
+    const landingPage = document.getElementById('landingPage');
+    const listingPage = document.getElementById('listingPage');
+    const detailPage = document.getElementById('detailPage');
+    const contactPage = document.getElementById('contactPage');
+
+    // Get references to buttons
+    const startSearchBtn = document.getElementById('startSearchBtn');
+    const backToListingsBtn = document.getElementById('backToListingsBtn');
+    let contactAgentBtn;
+    const backToDetailBtn = document.getElementById('backToDetailBtn');
+
+    // Get reference to the property list container
+    const propertyList = document.getElementById('propertyList');
+    const propertyDetailContent = document.getElementById('propertyDetailContent');
+    const contactPropertyTitle = document.getElementById('contactPropertyTitle');
+
+    let currentPropertyId = null;
+
+    // Filter form elements
+    const filterForm = document.querySelector('form[aria-label="Property search filters"]');
+    const keywordSearchInput = document.getElementById('keyword-search');
+    const minPriceInput = document.getElementById('min-price');
+    const maxPriceInput = document.getElementById('max-price');
+    const minSqftInput = document.getElementById('min-sqft');
+    const maxSqftInput = document.getElementById('max-sqft');
+    const bedroomsSelect = document.getElementById('bedrooms');
+    const typeSelect = document.getElementById('type');
+    const statusSelect = document.getElementById('status');
+    const furnishingSelect = document.getElementById('furnishing');
+    const postedDateSelect = document.getElementById('posted-date'); // NEW
+    const sortBySelect = document.getElementById('sort-by');
+    const resetFiltersBtn = document.querySelector('button[type="reset"]');
+    const propertiesFoundText = document.querySelector('.max-w-7xl.mx-auto.px-6.py-10 > p.text-gray-600.mb-6');
+
+    // --- Agent Data ---
+    const agentsData = {
+      'agent1': {
+        name: 'Priya Sharma',
+        phone: '+91 98765 12345',
+        email: 'priya.sharma@example.com',
+        photo: 'https://randomuser.me/api/portraits/women/68.jpg', // Example photo
+        bio: 'Experienced real estate agent specializing in residential properties in Adajan and Vesu. Dedicated to finding your perfect home.',
+        otherListings: ['1', '2'] // Example: IDs of properties this agent handles
+      },
+      'agent2': {
+        name: 'Rahul Singh',
+        phone: '+91 99887 65432',
+        email: 'rahul.singh@example.com',
+        photo: 'https://randomuser.me/api/portraits/men/32.jpg', // Example photo
+        bio: 'Local expert for properties in Pal and Palanpur. Committed to providing excellent service and market insights.',
+        otherListings: ['3', '4']
+      },
+      'agent3': {
+        name: 'Sneha Patel',
+        phone: '+91 91234 56789',
+        email: 'sneha.patel@example.com',
+        photo: 'https://randomuser.me/api/portraits/women/44.jpg', // Example photo
+        bio: 'Specializing in condos and houses in City Light and Piplod. Your trusted advisor for real estate investments.',
+        otherListings: ['5', '6']
+      }
+    };
+
+    // --- Data for properties (ALL IN SURAT, GUJARAT) ---
+    const propertiesData = {
+      1: {
+        title: "Luxury Villa with Pool",
+        location: "Adajan, Surat, Gujarat",
+        price: "₹ 2,50,00,000",
+        priceValue: 25000000,
+        status: "For Sale",
+        type: "Villa",
+        state: "Gujarat",
+        city: "Surat",
+        bedrooms: "5",
+        bedroomsValue: 5,
+        mainImage: "https://storage.googleapis.com/a1aa/image/41160816-8754-41d6-731c-36195a77c3ee.jpg",
+        thumbnails: [
+          "https://storage.googleapis.com/a1aa/image/41160816-8754-41d6-731c-36195a77c3ee.jpg",
+          "https://storage.googleapis.com/a1aa/image/540762bb-7213-4459-5052-79098db82f01.jpg",
+          "https://storage.googleapis.com/a1aa/image/379ac2d1-4dd4-428d-f61d-ad94ebe350f9.jpg"
+        ],
+        beds: "5", baths: "4", sqft: "4,800",
+        sqftValue: 4800,
+        description: "An exquisite villa offering unparalleled luxury and comfort in the heart of Adajan, Surat. Features a private pool, spacious interiors, and modern amenities.",
+        amenities: ["Pool", "WiFi", "Parking", "Garden", "Gym", "Clubhouse"],
+        coordinates: { lat: 21.2100, lng: 72.7800 },
+        furnishing: "Furnished",
+        age: "5 years",
+        constructionType: "RCC Frame Structure",
+        facing: "East",
+        waterSupply: "Borewell & Municipal",
+        electricityBackup: "Full Power Backup",
+        securityFeatures: ["24/7 Security", "CCTV", "Gated Community"],
+        nearbyLandmarks: [
+          { name: "Adajan School", distance: "1.5 km" },
+          { name: "Reliance Mall", distance: "2.0 km" },
+          { name: "City Hospital", distance: "3.2 km" }
+        ],
+        postedDate: "2024-07-20", // NEW
+        agentId: 'agent1' // NEW
+      },
+      2: {
+        title: "Modern Apartment in Vesu",
+        location: "Vesu, Surat, Gujarat",
+        price: "₹ 45,000 / month",
+        priceValue: 45000,
+        status: "For Rent",
+        type: "Apartment",
+        state: "Gujarat",
+        city: "Surat",
+        bedrooms: "3",
+        bedroomsValue: 3,
+        mainImage: "https://storage.googleapis.com/a1aa/image/88cf08ea-539b-4b04-2d38-570f1faf3d1a.jpg",
+        thumbnails: [
+          "https://storage.googleapis.com/a1aa/image/88cf08ea-539b-4b04-2d38-570f1faf3d1a.jpg",
+          "https://storage.googleapis.com/a1aa/image/10792134-4466-4fb5-605d-e7f98684a566.jpg",
+          "https://storage.googleapis.com/a1aa/image/e136952f-cbd2-4b38-908e-60657ef5030e.jpg"
+        ],
+        beds: "3", baths: "3", sqft: "1,800",
+        sqftValue: 1800,
+        description: "Experience modern living in this spacious apartment located in the prime area of Vesu, Surat. Offers excellent connectivity and amenities.",
+        amenities: ["WiFi", "Gym", "Security", "Elevator", "Balcony", "Intercom"],
+        coordinates: { lat: 21.1500, lng: 72.7500 },
+        furnishing: "Semi-Furnished",
+        age: "2 years",
+        constructionType: "RCC Frame Structure",
+        facing: "North-East",
+        waterSupply: "Municipal",
+        electricityBackup: "Partial Power Backup",
+        securityFeatures: ["24/7 Security", "CCTV"],
+        nearbyLandmarks: [
+          { name: "Vesu School", distance: "0.8 km" },
+          { name: "VR Mall", distance: "1.5 km" },
+          { name: "Apollo Hospital", distance: "4.0 km" }
+        ],
+        postedDate: "2024-07-22", // NEW
+        agentId: 'agent1' // NEW
+      },
+      3: {
+        title: "Cozy Family Home in Pal",
+        location: "Pal, Surat, Gujarat",
+        price: "₹ 1,80,00,000",
+        priceValue: 18000000,
+        status: "For Sale",
+        type: "House",
+        state: "Gujarat",
+        city: "Surat",
+        bedrooms: "4",
+        bedroomsValue: 4,
+        mainImage: "https://storage.googleapis.com/a1aa/image/e968ca2e-8c69-4bab-4ca4-b2151f5656e1.jpg",
+        thumbnails: [
+          "https://storage.googleapis.com/a1aa/image/e968ca2e-8c69-4bab-4ca4-b2151f5656e1.jpg",
+          "https://storage.googleapis.com/a1aa/image/222e607f-a13a-4050-0166-2bc3c5b45339.jpg",
+          "https://storage.googleapis.com/a1aa/image/93e8efde-d679-461d-aed9-e4be4b60f872.jpg"
+        ],
+        beds: "4", baths: "3", sqft: "2,200",
+        sqftValue: 2200,
+        description: "A charming and cozy family home nestled in the peaceful area of Pal, Surat. Perfect for a growing family, with ample space and a friendly neighborhood.",
+        amenities: ["Garden", "Parking", "Pet-Friendly", "Balcony", "Solar Water Heater"],
+        coordinates: { lat: 21.1900, lng: 72.7600 },
+        furnishing: "Unfurnished",
+        age: "10 years",
+        constructionType: "Load Bearing Structure",
+        facing: "West",
+        waterSupply: "Borewell",
+        electricityBackup: "No",
+        securityFeatures: ["Boundary Wall"],
+        nearbyLandmarks: [
+          { name: "Pal School", distance: "0.5 km" },
+          { name: "Local Market", distance: "1.0 km" },
+          { name: "Riverfront Park", distance: "2.5 km" }
+        ],
+        postedDate: "2024-07-15", // NEW
+        agentId: 'agent2' // NEW
+      },
+      4: {
+        title: "Spacious Family House in Palanpur",
+        location: "Palanpur, Surat, Gujarat",
+        price: "₹ 2,20,00,000",
+        priceValue: 22000000,
+        status: "For Sale",
+        type: "House",
+        state: "Gujarat",
+        city: "Surat",
+        bedrooms: "4",
+        bedroomsValue: 4,
+        mainImage: "https://storage.googleapis.com/a1aa/image/93e8efde-d679-461d-aed9-e4be4b60f872.jpg",
+        thumbnails: [
+          "https://storage.googleapis.com/a1aa/image/93e8efde-d679-461d-aed9-e4be4b60f872.jpg",
+          "https://storage.googleapis.com/a1aa/image/dd3d6367-2a36-4d6e-d5c5-00a1f816006c.jpg",
+          "https://storage.googleapis.com/a1aa/image/222e607f-a13a-4050-0166-2bc3c5b45339.jpg"
+        ],
+        beds: "4", baths: "3", sqft: "2,800",
+        sqftValue: 2800,
+        description: "A spacious and well-designed family house in a prime Palanpur locality, Surat, offering comfort and convenience. Ideal for modern living.",
+        amenities: ["Garden", "Parking", "Air Conditioning", "Water Heater", "Modular Kitchen"],
+        coordinates: { lat: 21.2000, lng: 72.8000 },
+        furnishing: "Semi-Furnished",
+        age: "7 years",
+        constructionType: "RCC Frame Structure",
+        facing: "North",
+        waterSupply: "Municipal",
+        electricityBackup: "Inverter Provision",
+        securityFeatures: ["Gated Community", "24/7 Security"],
+        nearbyLandmarks: [
+          { name: "Palanpur School", distance: "1.0 km" },
+          { name: "Big Bazaar", distance: "2.0 km" },
+          { name: "Urban Primary Health Center", distance: "1.8 km" }
+        ],
+        postedDate: "2024-07-01", // NEW
+        agentId: 'agent2' // NEW
+      },
+      5: {
+        title: "Modern Condo in City Light",
+        location: "City Light, Surat, Gujarat",
+        price: "₹ 30,000 / month",
+        priceValue: 30000,
+        status: "For Rent",
+        type: "Condo",
+        state: "Gujarat",
+        city: "Surat",
+        bedrooms: "2",
+        bedroomsValue: 2,
+        mainImage: "https://storage.googleapis.com/a1aa/image/924e14c5-8f2f-4fed-810e-f6b408c5814a.jpg",
+        thumbnails: [
+          "https://storage.googleapis.com/a1aa/image/924e14c5-8f2f-4fed-810e-f6b408c5814a.jpg",
+          "https://storage.googleapis.com/a1aa/image/10792134-4466-4fb5-605d-e7f98684a566.jpg",
+          "https://storage.googleapis.com/a1aa/image/e136952f-cbd2-4b38-908e-60657ef5030e.jpg"
+        ],
+        beds: "2", baths: "2", sqft: "1,000",
+        sqftValue: 1000,
+        description: "A sleek and modern condo available for rent in the bustling City Light area of Surat. Perfect for professionals seeking a vibrant urban lifestyle.",
+        amenities: ["WiFi", "Gym", "Security", "Elevator", "City View", "Swimming Pool"],
+        coordinates: { lat: 21.1800, lng: 72.8200 },
+        furnishing: "Furnished",
+        age: "3 years",
+        constructionType: "RCC Frame Structure",
+        facing: "South-West",
+        waterSupply: "Municipal",
+        electricityBackup: "Full Power Backup",
+        securityFeatures: ["24/7 Security", "CCTV", "Intercom"],
+        nearbyLandmarks: [
+          { name: "City Light Mall", distance: "0.2 km" },
+          { name: "Surat Railway Station", distance: "5.0 km" },
+          { name: "Mahavir Hospital", distance: "1.5 km" }
+        ],
+        postedDate: "2024-07-23", // NEW - very recent
+        agentId: 'agent3' // NEW
+      },
+      6: {
+        title: "Contemporary House with Garden in Piplod",
+        location: "Piplod, Surat, Gujarat",
+        price: "₹ 1,90,00,000",
+        priceValue: 19000000,
+        status: "For Sale",
+        type: "House",
+        state: "Gujarat",
+        city: "Surat",
+        bedrooms: "3",
+        bedroomsValue: 3,
+        mainImage: "https://storage.googleapis.com/a1aa/image/dd3d6367-2a36-4d6e-d5c5-00a1f816006c.jpg",
+        thumbnails: [
+          "https://storage.googleapis.com/a1aa/image/dd3d6367-2a36-4d6e-d5c5-00a1f816006c.jpg",
+          "https://storage.googleapis.com/a1aa/image/93e8efde-d679-461d-aed9-e4be4b60f872.jpg",
+          "https://storage.googleapis.com/a1aa/image/222e607f-a13a-4050-0166-2bc3c5b45339.jpg"
+        ],
+        beds: "3", baths: "2", sqft: "2,000",
+        sqftValue: 2000,
+        description: "A beautiful contemporary house with a lush garden in Piplod, Surat. Offers a serene living environment with easy access to city amenities.",
+        amenities: ["Garden", "Parking", "Solar Panels", "Rainwater Harvesting", "Servant Room"],
+        coordinates: { lat: 21.1600, lng: 72.7700 },
+        furnishing: "Unfurnished",
+        age: "8 years",
+        constructionType: "RCC Frame Structure",
+        facing: "North",
+        waterSupply: "Borewell",
+        electricityBackup: "Inverter Provision",
+        securityFeatures: ["Gated Community", "Individual Alarm System"],
+        nearbyLandmarks: [
+          { name: "Piplod School", distance: "0.7 km" },
+          { name: "Rahul Raj Mall", distance: "1.2 km" },
+          { name: "New Civil Hospital", distance: "6.0 km" }
+        ],
+        postedDate: "2024-07-21", // NEW
+        agentId: 'agent3' // NEW
+      },
+       7: {
+         title: "2 BHK Flat – Vesu, Surat",
+        location: "Vesu, Surat, Gujarat",
+        price: "₹48,00,000",
+        priceValue: 19000000,
+        status: "For Sale",
+        type: "House",
+        state: "Gujarat",
+        city: "Surat",
+        bedrooms: "3",
+        bedroomsValue: 3,
+        mainImage: "https://storage.googleapis.com/a1aa/image/dd3d6367-2a36-4d6e-d5c5-00a1f816006c.jpg",
+        thumbnails: [
+          "https://storage.googleapis.com/a1aa/image/dd3d6367-2a36-4d6e-d5c5-00a1f816006c.jpg",
+          "https://storage.googleapis.com/a1aa/image/93e8efde-d679-461d-aed9-e4be4b60f872.jpg",
+          "https://storage.googleapis.com/a1aa/image/222e607f-a13a-4050-0166-2bc3c5b45339.jpg"
+        ],
+        beds: "3", baths: "2", sqft: "2,000",
+        sqftValue: 2000,
+        description: "A beautiful contemporary house with a lush garden in Piplod, Surat. Offers a serene living environment with easy access to city amenities.",
+        amenities: ["Garden", "Parking", "Solar Panels", "Rainwater Harvesting", "Servant Room"],
+        coordinates: { lat: 21.1600, lng: 72.7700 },
+        furnishing: "Unfurnished",
+        age: "8 years",
+        constructionType: "RCC Frame Structure",
+        facing: "North",
+        waterSupply: "Borewell",
+        electricityBackup: "Inverter Provision",
+        securityFeatures: ["Gated Community", "Individual Alarm System"],
+        nearbyLandmarks: [
+          { name: "Piplod School", distance: "0.7 km" },
+          { name: "Rahul Raj Mall", distance: "1.2 km" },
+          { name: "New Civil Hospital", distance: "6.0 km" }
+        ],
+        postedDate: "2024-07-21", // NEW
+        agentId: 'agent4' // NEW
+      },
+
+          8: {
+         title: "3 BHK Luxury Apartment",
+        location: "Piplod, Surat, Gujarat",
+        price: "₹1,20,00,000",
+        priceValue: 19000000,
+        status: "For Sale",
+        type: "Apartment",
+        state: "Gujarat",
+        city: "Surat",
+        bedrooms: "3",
+        bedroomsValue: 3,
+        mainImage: "https://storage.googleapis.com/a1aa/image/dd3d6367-2a36-4d6e-d5c5-00a1f816006c.jpg",
+        thumbnails: [
+          "https://storage.googleapis.com/a1aa/image/dd3d6367-2a36-4d6e-d5c5-00a1f816006c.jpg",
+          "https://storage.googleapis.com/a1aa/image/93e8efde-d679-461d-aed9-e4be4b60f872.jpg",
+          "https://storage.googleapis.com/a1aa/image/222e607f-a13a-4050-0166-2bc3c5b45339.jpg"
+        ],
+        beds: "3", baths: "2", sqft: "2,000",
+        sqftValue: 1850,
+        description: "A beautiful contemporary house with a lush garden in Piplod, Surat. Offers a serene living environment with easy access to city amenities.",
+        amenities: ["Garden", "Parking", "Solar Panels", "Rainwater Harvesting", "Servant Room"],
+        coordinates: { lat: 21.1600, lng: 72.7700 },
+        furnishing: "Unfurnished",
+        age: "8 years",
+        constructionType: "RCC Frame Structure",
+        facing: "North",
+        waterSupply: "Borewell",
+        electricityBackup: "Inverter Provision",
+        securityFeatures: ["Gated Community", "Individual Alarm System"],
+        nearbyLandmarks: [
+          { name: "Piplod School", distance: "0.7 km" },
+          { name: "Rahul Raj Mall", distance: "1.2 km" },
+          { name: "New Civil Hospital", distance: "6.0 km" }
+        ],
+        postedDate: "2024-07-21", // NEW
+        agentId: 'agent4' // NEW
+      },
+    };
+
+    // --- Navigation Functions ---
+    function showPage(pageToShow) {
+      landingPage.classList.add('hidden');
+      listingPage.classList.add('hidden');
+      detailPage.classList.add('hidden');
+      contactPage.classList.add('hidden');
+
+      pageToShow.classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    // Function to render properties based on a filtered list
+    function renderProperties(propertiesToRender) {
+      propertyList.innerHTML = '';
+
+      if (propertiesToRender.length === 0) {
+        propertyList.innerHTML = '<p class="text-center text-gray-500 col-span-full">No properties found matching your criteria.</p>';
+        propertiesFoundText.textContent = '0 properties found';
+        return;
+      }
+
+      propertiesToRender.forEach(property => {
+        const article = document.createElement('article');
+        article.className = 'property-card border border-gray-200 rounded-xl overflow-hidden shadow-sm';
+        article.dataset.propertyId = Object.keys(propertiesData).find(key => propertiesData[key] === property);
+
+        article.innerHTML = `
+          <div class="relative">
+            <img src="${property.mainImage}" alt="${property.title}" class="w-full h-56 object-cover"/>
+            <span class="absolute top-3 left-3 bg-black text-white text-xs font-semibold rounded-full px-3 py-1">${property.status}</span>
+            <span class="absolute top-3 right-3 bg-white text-black text-xs font-semibold rounded-full px-3 py-1">${property.type}</span>
+            <button class="absolute top-12 right-3 bg-white text-red-500 text-lg rounded-full w-8 h-8 flex items-center justify-center shadow-md favorite-btn" aria-label="Add to favorites">
+                <i class="far fa-heart"></i>
+            </button>
+          </div>
+          <div class="p-4">
+            <p class="text-gray-500 text-sm mb-1 flex items-center gap-1">
+              <i class="fas fa-map-marker-alt"></i> ${property.location}
+            </p>
+            <h2 class="font-semibold text-lg mb-1">${property.title}</h2>
+            <p class="font-bold text-xl mb-3">${property.price}</p>
+
+            <!-- Beds and Baths on card -->
+            <div class="flex text-gray-500 text-sm space-x-4">
+              ${property.beds ? `
+              <div class="flex items-center gap-1">
+                <i class="fas fa-bed"></i>
+                <span>${property.beds} beds</span>
+              </div>
+              ` : ''}
+              ${property.baths ? `
+              <div class="flex items-center gap-1">
+                <i class="fas fa-bath"></i>
+                <span>${property.baths} baths</span>
+              </div>
+              ` : ''}
+              ${property.sqft ? `
+              <div class="flex items-center gap-1">
+                <i class="far fa-square"></i>
+                <span>${property.sqft} sqft</span>
+              </div>
+              ` : ''}
+            </div>
+            <!-- END Beds and Baths -->
+
+          </div>
+        `;
+        propertyList.appendChild(article);
+      });
+
+      propertiesFoundText.textContent = `${propertiesToRender.length} properties found`;
+    }
+
+
+    // Main filter and sort function
+    function applyFiltersAndSort() {
+      const keyword = keywordSearchInput.value.toLowerCase().trim();
+      const minPrice = parseFloat(minPriceInput.value.replace(/[^0-9.]/g, '')) || 0;
+      const maxPrice = parseFloat(maxPriceInput.value.replace(/[^0-9.]/g, '')) || Infinity;
+      const minSqft = parseFloat(minSqftInput.value.replace(/[^0-9.]/g, '')) || 0;
+      const maxSqft = parseFloat(maxSqftInput.value.replace(/[^0-9.]/g, '')) || Infinity;
+      const bedroomsSelect = document.getElementById('bedrooms');
+      const selectedBedrooms = bedroomsSelect.value;
+      const selectedType = typeSelect.value;
+      const selectedStatus = statusSelect.value;
+      const selectedFurnishing = furnishingSelect.value;
+      const selectedPostedDate = postedDateSelect.value; // NEW
+      const sortBy = sortBySelect.value;
+
+      let filteredProperties = Object.values(propertiesData);
+
+      filteredProperties = filteredProperties.filter(property => {
+        // Keyword Search
+        if (keyword &&
+            !(property.title.toLowerCase().includes(keyword) ||
+              property.description.toLowerCase().includes(keyword) ||
+              property.location.toLowerCase().includes(keyword) ||
+              (property.amenities && property.amenities.some(a => a.toLowerCase().includes(keyword))))) {
+          return false;
+        }
+
+        // Min Price filter
+        if (property.priceValue < minPrice) {
+          return false;
+        }
+        // Max Price filter
+        if (property.priceValue > maxPrice) {
+          return false;
+        }
+        // Min Sqft filter
+        if (property.sqftValue < minSqft) {
+          return false;
+        }
+        // Max Sqft filter
+        if (property.sqftValue > maxSqft) {
+          return false;
+        }
+        // Bedrooms filter
+        if (selectedBedrooms !== 'Any') {
+          if (selectedBedrooms === '4+ BHK') {
+            if (property.bedroomsValue < 4) return false;
+          } else {
+            const requiredBeds = parseInt(selectedBedrooms.split(' ')[0]);
+            if (property.bedroomsValue !== requiredBeds) return false;
+          }
+        }
+        // Type filter
+        if (selectedType !== 'All Types' && property.type !== selectedType) {
+          return false;
+        }
+        // Status filter
+        if (selectedStatus !== 'All' && property.status !== selectedStatus) {
+          return false;
+        }
+        // Furnishing filter
+        if (selectedFurnishing !== 'All' && property.furnishing !== selectedFurnishing) {
+          return false;
+        }
+        // NEW: Posted Date filter
+        if (selectedPostedDate !== 'All') {
+          const propertyDate = new Date(property.postedDate);
+          const now = new Date();
+          let cutoffDate = new Date();
+
+          if (selectedPostedDate === '24h') {
+            cutoffDate.setDate(now.getDate() - 1);
+          } else if (selectedPostedDate === '7d') {
+            cutoffDate.setDate(now.getDate() - 7);
+          } else if (selectedPostedDate === '30d') {
+            cutoffDate.setDate(now.getDate() - 30);
+          }
+
+          if (propertyDate < cutoffDate) {
+            return false;
+          }
+        }
+
+        return true; // Property passes all filters
+      });
+
+      // Apply Sorting
+      if (sortBy === 'price-asc') {
+        filteredProperties.sort((a, b) => a.priceValue - b.priceValue);
+      } else if (sortBy === 'price-desc') {
+        filteredProperties.sort((a, b) => b.priceValue - a.priceValue);
+      } else if (sortBy === 'beds-desc') {
+        filteredProperties.sort((a, b) => b.bedroomsValue - a.bedroomsValue);
+      } else if (sortBy === 'sqft-desc') {
+        filteredProperties.sort((a, b) => b.sqftValue - a.sqftValue);
+      } else if (sortBy === 'newest') { // NEW
+        filteredProperties.sort((a, b) => new Date(b.postedDate) - new Date(a.postedDate));
+      }
+
+      propertiesFoundText.textContent = `${filteredProperties.length} properties found`;
+      renderProperties(filteredProperties);
+    }
+
+
+    // --- Event Listeners ---
+
+    // Landing Page -> Listing Page
+    startSearchBtn.addEventListener('click', () => {
+      showPage(listingPage);
+      applyFiltersAndSort();
+    });
+
+    // Listing Page -> Detail Page
+    propertyList.addEventListener('click', (event) => {
+      const propertyCard = event.target.closest('.property-card');
+      if (propertyCard) {
+        // Handle favorite button click separately
+        if (event.target.closest('.favorite-btn')) {
+            const heartIcon = event.target.closest('.favorite-btn').querySelector('i');
+            heartIcon.classList.toggle('far'); // Outline heart
+            heartIcon.classList.toggle('fas'); // Solid heart
+            // In a real app, you'd save/remove from user's favorites here (e.g., localStorage)
+            return; // Prevent opening detail page if favorite button was clicked
+        }
+
+        currentPropertyId = propertyCard.dataset.propertyId;
+        renderPropertyDetail(currentPropertyId);
+        showPage(detailPage);
+      }
+    });
+
+    // Detail Page -> Listing Page
+    backToListingsBtn.addEventListener('click', () => {
+      showPage(listingPage);
+    });
+
+    // Back to Detail Page from Contact Page
+    backToDetailBtn.addEventListener('click', () => {
+      if (currentPropertyId) {
+        renderPropertyDetail(currentPropertyId);
+        showPage(detailPage);
+      } else {
+        showPage(listingPage);
+      }
+    });
+
+
+    // Filter and Sort event listeners
+    keywordSearchInput.addEventListener('input', applyFiltersAndSort);
+    minPriceInput.addEventListener('input', applyFiltersAndSort);
+    maxPriceInput.addEventListener('input', applyFiltersAndSort);
+    minSqftInput.addEventListener('input', applyFiltersAndSort);
+    maxSqftInput.addEventListener('input', applyFiltersAndSort);
+    bedroomsSelect.addEventListener('change', applyFiltersAndSort);
+    typeSelect.addEventListener('change', applyFiltersAndSort);
+    statusSelect.addEventListener('change', applyFiltersAndSort);
+    furnishingSelect.addEventListener('change', applyFiltersAndSort);
+    postedDateSelect.addEventListener('change', applyFiltersAndSort); // NEW
+    sortBySelect.addEventListener('change', applyFiltersAndSort);
+
+    // Reset filters button
+    resetFiltersBtn.addEventListener('click', () => {
+      filterForm.reset();
+      applyFiltersAndSort();
+    });
+
+
+    // --- Property Detail Rendering Function ---
+    function renderPropertyDetail(id) {
+      const property = propertiesData[id];
+      if (!property) {
+        propertyDetailContent.innerHTML = '<p class="text-center text-gray-500">Property not found.</p>';
+        return;
+      }
+
+      const agent = agentsData[property.agentId]; // Get agent data
+
+      propertyDetailContent.innerHTML = `
+        <!-- Left side: main image and thumbnails -->
+        <div class="flex flex-col">
+          <div class="relative rounded-xl overflow-hidden max-w-[600px] w-full">
+            <img alt="${property.title}" class="w-full h-auto object-cover rounded-xl main-detail-image" height="360" src="${property.mainImage}" width="600"/>
+            <button aria-label="Previous image" class="absolute top-1/2 left-4 -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 text-gray-900 rounded-md p-2 shadow">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button aria-label="Next image" class="absolute top-1/2 right-4 -translate-y-1/2 bg-white bg-opacity-80 hover:bg-opacity-100 text-gray-900 rounded-md p-2 shadow">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="absolute bottom-4 right-4 bg-gray-800 bg-opacity-70 text-white text-xs rounded-full px-3 py-1 font-semibold select-none">
+              1 / ${property.thumbnails.length}
+            </div>
+          </div>
+          <div class="mt-4 flex gap-4 no-scrollbar overflow-x-auto max-w-[600px] w-full thumbnail-container">
+            ${property.thumbnails.map((thumb, index) => `
+              <img alt="Thumbnail image of ${property.title} ${index + 1}" class="w-24 h-24 rounded-lg object-cover cursor-pointer border-2 ${index === 0 ? 'border-blue-500' : 'border-gray-300'} thumbnail-image" height="96" src="${thumb}" width="96" data-index="${index}"/>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Right side: details -->
+        <div class="flex-1 mt-8 md:mt-0 max-w-xl w-full flex flex-col justify-between">
+          <div>
+            <div class="flex gap-2 mb-2">
+              <span class="bg-gray-900 text-white text-xs font-semibold rounded-full px-3 py-1">
+                ${property.status}
+              </span>
+              <span class="border border-gray-300 text-xs rounded-full px-3 py-1 text-gray-900">
+                ${property.type}
+              </span>
+              <button class="bg-white text-red-500 text-lg rounded-full w-8 h-8 flex items-center justify-center shadow-md favorite-btn ml-auto" aria-label="Add to favorites">
+                <i class="far fa-heart"></i>
+              </button>
+            </div>
+            <h1 class="text-3xl font-normal mb-1 leading-tight">
+              ${property.title}
+            </h1>
+            <p class="flex items-center gap-2 text-gray-500 mb-6 text-sm">
+              <i class="fas fa-map-marker-alt"></i>
+              ${property.location}
+            </p>
+            <p class="text-4xl font-light mb-8">
+              ${property.price}
+            </p>
+            <div class="grid grid-cols-3 gap-4 mb-8">
+              <div class="bg-gray-200 rounded-lg p-6 flex flex-col items-center justify-center">
+                <i class="fas fa-bed text-xl mb-2"></i>
+                <span class="text-2xl font-semibold">${property.beds}</span>
+                <span class="text-xs text-gray-600 mt-1">Bedrooms</span>
+              </div>
+              <div class="bg-gray-200 rounded-lg p-6 flex flex-col items-center justify-center">
+                <i class="fas fa-bath text-xl mb-2"></i>
+                <span class="text-2xl font-semibold">${property.baths}</span>
+                <span class="text-xs text-gray-600 mt-1">Bathrooms</span>
+              </div>
+              <div class="bg-gray-200 rounded-lg p-6 flex flex-col items-center justify-center">
+                <i class="far fa-square"></i>
+                <span class="text-2xl font-semibold">${property.sqft}</span>
+                <span class="text-xs text-gray-600 mt-1">Sq Ft</span>
+              </div>
+            </div>
+            <div class="border border-gray-200 rounded-lg p-6 text-gray-600 text-sm leading-relaxed mb-8">
+              <p class="font-semibold text-gray-900 mb-2">Description</p>
+              <p>${property.description}</p>
+            </div>
+
+            <!-- Amenities Section -->
+            ${property.amenities && property.amenities.length > 0 ? `
+            <div class="border border-gray-200 rounded-lg p-6 text-gray-600 text-sm leading-relaxed mb-8">
+              <p class="font-semibold text-gray-900 mb-4">Amenities</p>
+              <div class="grid grid-cols-2 gap-y-2">
+                ${property.amenities.map(amenity => `
+                  <div class="flex items-center gap-2">
+                    <i class="fas fa-check-circle text-green-500"></i>
+                    <span>${amenity}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            ` : ''}
+
+            <!-- Furnishing Status on Detail Page -->
+            ${property.furnishing ? `
+            <div class="border border-gray-200 rounded-lg p-6 text-gray-600 text-sm leading-relaxed mb-8">
+              <p class="font-semibold text-gray-900 mb-2">Furnishing Status</p>
+              <p>${property.furnishing}</p>
+            </div>
+            ` : ''}
+
+            <!-- Detailed Specifications -->
+            <div class="border border-gray-200 rounded-lg p-6 text-gray-600 text-sm leading-relaxed mb-8">
+                <p class="font-semibold text-gray-900 mb-4">Detailed Specifications</p>
+                <ul class="list-disc list-inside space-y-1">
+                    ${property.age ? `<li>Age: ${property.age}</li>` : ''}
+                    ${property.constructionType ? `<li>Construction Type: ${property.constructionType}</li>` : ''}
+                    ${property.facing ? `<li>Facing: ${property.facing}</li>` : ''}
+                    ${property.waterSupply ? `<li>Water Supply: ${property.waterSupply}</li>` : ''}
+                    ${property.electricityBackup ? `<li>Electricity Backup: ${property.electricityBackup}</li>` : ''}
+                    ${property.securityFeatures && property.securityFeatures.length > 0 ? `<li>Security: ${property.securityFeatures.join(', ')}</li>` : ''}
+                </ul>
+            </div>
+
+            <!-- Nearby Landmarks/Points of Interest -->
+            ${property.nearbyLandmarks && property.nearbyLandmarks.length > 0 ? `
+            <div class="border border-gray-200 rounded-lg p-6 text-gray-600 text-sm leading-relaxed mb-8">
+                <p class="font-semibold text-gray-900 mb-4">Nearby Landmarks</p>
+                <ul class="list-disc list-inside space-y-1">
+                    ${property.nearbyLandmarks.map(landmark => `
+                        <li>${landmark.name} (${landmark.distance})</li>
+                    `).join('')}
+                </ul>
+            </div>
+            ` : ''}
+
+            <!-- Location Map Section -->
+            ${property.coordinates ? `
+            <div class="border border-gray-200 rounded-lg p-6 text-gray-600 text-sm leading-relaxed mb-8">
+              <p class="font-semibold text-gray-900 mb-4">Location</p>
+              <div class="mb-2">
+                <p class="text-gray-700">${property.location}</p>
+                <p class="text-gray-500 text-xs">${property.coordinates.lat}, ${property.coordinates.lng}</p>
+              </div>
+              <div class="relative w-full h-48 bg-gray-200 rounded-md flex items-center justify-center text-gray-500 text-center overflow-hidden">
+                <!-- Placeholder for interactive map -->
+                <img src="https://maps.googleapis.com/maps/api/staticmap?center=${property.coordinates.lat},${property.coordinates.lng}&zoom=14&size=400x200&markers=color:red%7C${property.coordinates.lat},${property.coordinates.lng}&key=YOUR_GOOGLE_MAPS_API_KEY" alt="Map of ${property.location}" class="w-full h-full object-cover">
+                <p class="absolute bg-white bg-opacity-75 p-2 rounded-md">Interactive map would be embedded here in a real application using Google Maps or similar service.</p>
+              </div>
+            </div>
+            ` : ''}
+
+            <!-- Share Options -->
+            <div class="border border-gray-200 rounded-lg p-6 text-gray-600 text-sm leading-relaxed mb-8">
+                <p class="font-semibold text-gray-900 mb-4">Share This Property</p>
+                <div class="flex gap-4">
+                    <button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 share-btn" data-share-type="facebook">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </button>
+                    <button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-green-500 text-white hover:bg-green-600 share-btn" data-share-type="whatsapp">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </button>
+                    <button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-200 text-gray-800 hover:bg-gray-300 share-btn" data-share-type="copy-link">
+                        <i class="fas fa-link"></i> Copy Link
+                    </button>
+                </div>
+            </div>
+
+            <!-- NEW: Agent Information -->
+            ${agent ? `
+            <div class="border border-gray-200 rounded-lg p-6 text-gray-600 text-sm leading-relaxed mb-8">
+                <p class="font-semibold text-gray-900 mb-4">Agent Information</p>
+                <div class="flex items-center gap-4 mb-4">
+                    <img src="${agent.photo}" alt="${agent.name}" class="w-16 h-16 rounded-full object-cover border border-gray-200"/>
+                    <div>
+                        <p class="font-semibold text-gray-900 text-lg">${agent.name}</p>
+                        <p class="text-gray-600">${agent.bio}</p>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <a href="tel:${agent.phone}" class="flex items-center gap-2 text-blue-600 hover:underline">
+                        <i class="fas fa-phone"></i> ${agent.phone}
+                    </a>
+                    <a href="mailto:${agent.email}" class="flex items-center gap-2 text-blue-600 hover:underline">
+                        <i class="fas fa-envelope"></i> ${agent.email}
+                    </a>
+                </div>
+            </div>
+            ` : ''}
+
+          </div>
+          <button id="contactAgentBtn" class="mt-8 bg-gray-900 text-white font-semibold rounded-lg py-3 w-full hover:bg-black transition-colors" type="button">
+            Contact Agent ${agent ? `(${agent.name})` : ''}
+          </button>
+        </div>
+      `;
+
+      // Add event listeners for thumbnail clicks to change main image
+      const mainDetailImage = propertyDetailContent.querySelector('.main-detail-image');
+      const thumbnailImages = propertyDetailContent.querySelectorAll('.thumbnail-image');
+
+      thumbnailImages.forEach(thumb => {
+        thumb.addEventListener('click', () => {
+          mainDetailImage.src = thumb.src;
+          thumbnailImages.forEach(t => t.classList.remove('border-blue-500'));
+          thumb.classList.add('border-blue-500');
+        });
+      });
+
+      // Attach event listener to the Contact Agent button AFTER it's rendered
+      contactAgentBtn = document.getElementById('contactAgentBtn');
+      if (contactAgentBtn) {
+        contactAgentBtn.addEventListener('click', () => {
+          contactPropertyTitle.textContent = property.title;
+          showPage(contactPage);
+        });
+      }
+
+      // Attach event listeners for Share buttons
+      const shareButtons = propertyDetailContent.querySelectorAll('.share-btn');
+      shareButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+          const shareType = e.currentTarget.dataset.shareType;
+          const propertyUrl = window.location.href; // In a single-page app, this would be the base URL
+          const shareText = `Check out this amazing property: ${property.title} in ${property.location} - ${property.price}`;
+
+          if (shareType === 'facebook') {
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(propertyUrl)}&quote=${encodeURIComponent(shareText)}`, '_blank');
+          } else if (shareType === 'whatsapp') {
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + propertyUrl)}`, '_blank');
+          } else if (shareType === 'copy-link') {
+            navigator.clipboard.writeText(propertyUrl).then(() => {
+              alert('Link copied to clipboard!');
+            }).catch(err => {
+              console.error('Failed to copy: ', err);
+            });
+          }
+        });
+      });
+
+      // Attach event listener for favorite button on detail page
+      const detailFavoriteBtn = propertyDetailContent.querySelector('.favorite-btn');
+      if (detailFavoriteBtn) {
+          detailFavoriteBtn.addEventListener('click', () => {
+              const heartIcon = detailFavoriteBtn.querySelector('i');
+              heartIcon.classList.toggle('far'); // Outline heart
+              heartIcon.classList.toggle('fas'); // Solid heart
+              // In a real app, you'd save/remove from user's favorites here
+          });
+      }
+
+      // NEW: Attach event listener for Print Brochure button
+      const printBrochureBtn = document.getElementById('printBrochureBtn');
+      if (printBrochureBtn) {
+          printBrochureBtn.addEventListener('click', () => {
+              printPropertyBrochure(property);
+          });
+      }
+    }
+  </script>
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+   class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white rounded-full w-14 h-14 flex items-center justify-center shadow-lg z-50">
+  <i class="fab fa-whatsapp fa-2x"></i>
+</a>
+
+</body>
+</html>
